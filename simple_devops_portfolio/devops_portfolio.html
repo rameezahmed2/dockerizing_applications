@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOps Engineer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --glass: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.18);
+      --accent: #00d4ff;
+      --accent2: #7b2ff7;
+      --text: #e8eaf6;
+      --muted: rgba(255,255,255,0.55);
+    }
+    body { font-family: 'Inter', sans-serif; background: #0a0a1a; color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+    .bg-canvas { position: fixed; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse at 20% 20%, #1a0a3e, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, #0a1e3e, transparent 60%), #050510; }
+    .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.3; z-index: 0;
+      animation: blobFloat 14s ease-in-out infinite alternate; }
+    .blob1 { width:550px; height:550px; background:#7b2ff7; top:-120px; left:-120px; }
+    .blob2 { width:450px; height:450px; background:#00d4ff; bottom:-120px; right:-120px; animation-delay:4s; }
+    .blob3 { width:350px; height:350px; background:#ff3cac; top:40%; left:40%; animation-delay:8s; }
+    @keyframes blobFloat { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(50px,40px) scale(1.15)} }
+
+    .particles { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    .particle { position:absolute; border-radius:50%; opacity:0; animation:particleFly linear infinite; }
+    @keyframes particleFly {
+      0%{transform:translateY(100vh);opacity:0} 10%{opacity:.7} 90%{opacity:.3} 100%{transform:translateY(-20px) translateX(20px);opacity:0}
+    }
+
+    .container { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:2rem; }
+
+    nav {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:1rem 2rem; background:var(--glass); border:1px solid var(--glass-border);
+      border-radius:18px; backdrop-filter:blur(24px); margin-bottom:3rem;
+      animation:slideDown .7s cubic-bezier(.34,1.56,.64,1);
+    }
+    .logo { font-size:1.4rem; font-weight:800; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .nav-links { display:flex; gap:2rem; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:500; transition:color .3s; }
+    .nav-links a:hover { color:var(--accent); }
+    @keyframes slideDown { from{opacity:0;transform:translateY(-40px)} to{opacity:1;transform:translateY(0)} }
+
+    .hero { text-align:center; padding:4rem 1rem 3rem; animation:fadeUp .8s ease .2s both; }
+    .badge { display:inline-block; padding:.4rem 1.2rem; background:var(--glass); border:1px solid var(--glass-border); border-radius:50px; font-size:.78rem; color:var(--accent); backdrop-filter:blur(10px); margin-bottom:1.5rem; letter-spacing:.1em; text-transform:uppercase; }
+    .hero h1 { font-size:clamp(2.5rem,6vw,4.8rem); font-weight:800; line-height:1.08; margin-bottom:1rem; }
+    .hero h1 span { background:linear-gradient(135deg,var(--accent),var(--accent2),#ff3cac); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { color:var(--muted); font-size:1.1rem; max-width:580px; margin:0 auto 2.5rem; line-height:1.75; }
+    .btn-group { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn { padding:.85rem 2.2rem; border-radius:14px; font-size:.95rem; font-weight:600; cursor:pointer; text-decoration:none; transition:all .35s; border:none; }
+    .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; box-shadow:0 0 30px rgba(0,212,255,.3); }
+    .btn-primary:hover { transform:translateY(-4px) scale(1.04); box-shadow:0 0 60px rgba(0,212,255,.5); }
+    .btn-outline { background:var(--glass); border:1px solid var(--glass-border); color:var(--text); backdrop-filter:blur(10px); }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-4px); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1.5rem; margin-bottom:4rem; animation:fadeUp .8s ease .4s both; }
+    .stat-card { background:var(--glass); border:1px solid var(--glass-border); border-radius:18px; padding:1.8rem 1.2rem; text-align:center; backdrop-filter:blur(24px); transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s, border-color .35s; }
+    .stat-card:hover { transform:translateY(-8px) scale(1.03); border-color:var(--accent); box-shadow:0 20px 60px rgba(0,212,255,.18); }
+    .stat-num { font-size:2.4rem; font-weight:800; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .stat-label { color:var(--muted); font-size:.82rem; margin-top:.4rem; }
+
+    .section-title { font-size:1.9rem; font-weight:700; margin-bottom:.4rem; }
+    .section-sub { color:var(--muted); font-size:.92rem; margin-bottom:2rem; }
+
+    .skills-section { margin-bottom:4rem; animation:fadeUp .8s ease .5s both; }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:1rem; }
+    .skill-card { background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; padding:1.4rem 1rem; text-align:center; backdrop-filter:blur(24px); transition:all .4s cubic-bezier(.34,1.56,.64,1); cursor:default; }
+    .skill-card:hover { transform:translateY(-10px) scale(1.07); border-color:var(--accent); box-shadow:0 24px 50px rgba(0,212,255,.2); background:rgba(0,212,255,.08); }
+    .skill-icon { font-size:2rem; margin-bottom:.6rem; display:block; }
+    .skill-name { font-size:.78rem; font-weight:600; color:var(--muted); transition:color .3s; }
+    .skill-card:hover .skill-name { color:var(--text); }
+
+    .pipeline-section { margin-bottom:4rem; animation:fadeUp .8s ease .6s both; }
+    .pipeline { background:var(--glass); border:1px solid var(--glass-border); border-radius:22px; padding:2rem 1.5rem; backdrop-filter:blur(24px); display:flex; align-items:stretch; flex-wrap:wrap; }
+    .pipe-step { flex:1; min-width:110px; text-align:center; padding:1rem .5rem; position:relative; cursor:pointer; transition:all .3s; }
+    .pipe-step:not(:last-child)::after { content:'→'; position:absolute; right:-10px; top:38%; color:var(--accent); font-size:1.4rem; font-weight:700; }
+    .pipe-icon { width:58px; height:58px; border-radius:16px; display:flex; align-items:center; justify-content:center; margin:0 auto .8rem; font-size:1.6rem; background:rgba(0,212,255,.1); border:1px solid rgba(0,212,255,.2); transition:all .35s cubic-bezier(.34,1.56,.64,1); }
+    .pipe-step:hover .pipe-icon { background:rgba(0,212,255,.22); transform:scale(1.15) translateY(-5px); box-shadow:0 0 40px rgba(0,212,255,.3); }
+    .pipe-step strong { font-size:.88rem; display:block; margin-bottom:.2rem; }
+    .pipe-step p { font-size:.75rem; color:var(--muted); }
+
+    .projects-section { margin-bottom:4rem; animation:fadeUp .8s ease .7s both; }
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:1.5rem; }
+    .project-card { background:var(--glass); border:1px solid var(--glass-border); border-radius:22px; padding:1.8rem; backdrop-filter:blur(24px); transition:all .4s cubic-bezier(.34,1.56,.64,1); position:relative; overflow:hidden; }
+    .project-card::before { content:''; position:absolute; inset:0; border-radius:22px; background:linear-gradient(135deg,rgba(0,212,255,.07),rgba(123,47,247,.07)); opacity:0; transition:opacity .4s; }
+    .project-card:hover { transform:translateY(-12px); border-color:rgba(0,212,255,.45); box-shadow:0 30px 80px rgba(0,0,0,.45); }
+    .project-card:hover::before { opacity:1; }
+    .project-tag { display:inline-block; padding:.25rem .8rem; border-radius:50px; font-size:.7rem; font-weight:600; margin-bottom:1rem; background:rgba(0,212,255,.13); color:var(--accent); border:1px solid rgba(0,212,255,.2); }
+    .project-card h3 { font-size:1.1rem; margin-bottom:.6rem; }
+    .project-card p { color:var(--muted); font-size:.87rem; line-height:1.65; margin-bottom:1.3rem; }
+    .project-stack { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .stack-badge { padding:.2rem .65rem; border-radius:7px; font-size:.72rem; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:var(--muted); }
+
+    footer { text-align:center; padding:2rem; border-top:1px solid var(--glass-border); color:var(--muted); font-size:.85rem; }
+    footer span { color:var(--accent); }
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:rgba(0,212,255,.3); border-radius:3px; }
+  </style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <nav>
+    <div class="logo">⚙ DevOps.io</div>
+    <div class="nav-links">
+      <a href="#">Skills</a><a href="#">Pipeline</a><a href="#">Projects</a><a href="#">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="badge">🚀 Available for Hire</div>
+    <h1>Engineering <span>Reliable</span><br/>Infrastructure</h1>
+    <p>DevOps Engineer specializing in CI/CD automation, container orchestration, cloud infrastructure, and site reliability engineering.</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="#">View Projects</a>
+      <a class="btn btn-outline" href="#">Download CV</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num">99.9%</div><div class="stat-label">Uptime SLA</div></div>
+    <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Projects Shipped</div></div>
+    <div class="stat-card"><div class="stat-num">3x</div><div class="stat-label">Deploy Frequency</div></div>
+    <div class="stat-card"><div class="stat-num">200+</div><div class="stat-label">Pipelines Built</div></div>
+  </div>
+
+  <div class="skills-section">
+    <div class="section-title">Tech Stack</div>
+    <div class="section-sub">Tools &amp; technologies I work with daily</div>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">🐳</span><span class="skill-name">Docker</span></div>
+      <div class="skill-card"><span class="skill-icon">☸️</span><span class="skill-name">Kubernetes</span></div>
+      <div class="skill-card"><span class="skill-icon">☁️</span><span class="skill-name">AWS</span></div>
+      <div class="skill-card"><span class="skill-icon">⎇</span><span class="skill-name">Git</span></div>
+      <div class="skill-card"><span class="skill-icon">🔁</span><span class="skill-name">Jenkins</span></div>
+      <div class="skill-card"><span class="skill-icon">🦊</span><span class="skill-name">GitLab CI</span></div>
+      <div class="skill-card"><span class="skill-icon">🔧</span><span class="skill-name">Terraform</span></div>
+      <div class="skill-card"><span class="skill-icon">📦</span><span class="skill-name">Ansible</span></div>
+      <div class="skill-card"><span class="skill-icon">📊</span><span class="skill-name">Prometheus</span></div>
+      <div class="skill-card"><span class="skill-icon">📈</span><span class="skill-name">Grafana</span></div>
+      <div class="skill-card"><span class="skill-icon">🔍</span><span class="skill-name">ELK Stack</span></div>
+      <div class="skill-card"><span class="skill-icon">🐧</span><span class="skill-name">Linux</span></div>
+    </div>
+  </div>
+
+  <div class="pipeline-section">
+    <div class="section-title">CI/CD Pipeline</div>
+    <div class="section-sub">Automated end-to-end delivery workflow</div>
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-icon">📝</div><strong>Code</strong><p>Git Push</p></div>
+      <div class="pipe-step"><div class="pipe-icon">🔨</div><strong>Build</strong><p>Compile &amp; Test</p></div>
+      <div class="pipe-step"><div class="pipe-icon">🧪</div><strong>Test</strong><p>Unit &amp; Integration</p></div>
+      <div class="pipe-step"><div class="pipe-icon">🐳</div><strong>Docker</strong><p>Container Build</p></div>
+      <div class="pipe-step"><div class="pipe-icon">📦</div><strong>Registry</strong><p>Push Image</p></div>
+      <div class="pipe-step"><div class="pipe-icon">🚀</div><strong>Deploy</strong><p>K8s Rollout</p></div>
+      <div class="pipe-step"><div class="pipe-icon">📊</div><strong>Monitor</strong><p>Observe &amp; Alert</p></div>
+    </div>
+  </div>
+
+  <div class="projects-section">
+    <div class="section-title">Featured Projects</div>
+    <div class="section-sub">Infrastructure &amp; automation highlights</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">Infrastructure as Code</span>
+        <h3>Multi-Region AWS Setup</h3>
+        <p>Fully automated multi-region AWS infrastructure using Terraform modules with auto-scaling, VPC peering, and Route53 failover.</p>
+        <div class="project-stack"><span class="stack-badge">Terraform</span><span class="stack-badge">AWS</span><span class="stack-badge">Route53</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Container Orchestration</span>
+        <h3>Kubernetes GitOps Platform</h3>
+        <p>End-to-end GitOps workflow using ArgoCD, Helm charts, and custom operators for zero-downtime deployments across 10 clusters.</p>
+        <div class="project-stack"><span class="stack-badge">Kubernetes</span><span class="stack-badge">ArgoCD</span><span class="stack-badge">Helm</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-tag">Observability</span>
+        <h3>Unified Monitoring Stack</h3>
+        <p>Centralized observability platform with Prometheus, Grafana dashboards, Loki log aggregation, and PagerDuty alerting integration.</p>
+        <div class="project-stack"><span class="stack-badge">Prometheus</span><span class="stack-badge">Grafana</span><span class="stack-badge">Loki</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Built with ❤️ by <span>DevOps Engineer</span> · Containerized with 🐳 Docker + Nginx</footer>
+</div>
+
+<script>
+  const pc = document.getElementById('particles');
+  for (let i=0;i<35;i++){
+    const p=document.createElement('div'); p.className='particle';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(8+Math.random()*14)+'s';
+    p.style.animationDelay=(Math.random()*12)+'s';
+    const s=(1+Math.random()*3)+'px'; p.style.width=s; p.style.height=s;
+    p.style.background=Math.random()>.5?'#00d4ff':'#7b2ff7';
+    pc.appendChild(p);
+  }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting) setTimeout(()=>{ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; },i*90); });
+  },{threshold:.1});
+  document.querySelectorAll('.skill-card,.project-card,.stat-card,.pipe-step').forEach(el=>{
+    el.style.opacity='0'; el.style.transform='translateY(30px)';
+    el.style.transition='opacity .6s ease,transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,border-color .35s,background .35s';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
